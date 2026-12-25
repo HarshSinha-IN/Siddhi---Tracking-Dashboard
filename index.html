@@ -10,17 +10,17 @@
 <meta property="og:description" content="Last dates, exam days, admit cards, answer keys and results for SSC, UPSC, IBPS and other banks, CAT and MBA tests, State PSCs, judiciary, railways, police and teaching exams in India. Checked every hour, with a link to every source.">
 <meta property="og:url" content="https://harshsinha-in.github.io/Siddhi---Tracking-Dashboard/"><meta property="og:image" content="https://harshsinha-in.github.io/Siddhi---Tracking-Dashboard/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffe635" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#4a3d10" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#1f3fc4" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#1b2f8a" media="(prefers-color-scheme:dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
 <style>
 :root{color-scheme:light dark;
---paper:light-dark(#fff,#1c1b18);--sheet:light-dark(#fff,#262520);--wash:light-dark(#f5f3ea,#2b2a25);
---ink:light-dark(#16140f,#f2efe5);--quiet:light-dark(#5b574b,#b9b4a5);--rule:light-dark(#dad6c8,#45433b);
---field:light-dark(#ffe635,#4a3d10);--on:light-dark(#16140f,#fbf7da);--onq:light-dark(#4d4811,#ded3a6);
---strip:light-dark(#16140f,#11100e);--pen:light-dark(#c4122d,#ff9086);
+--paper:light-dark(#fff,#10121a);--sheet:light-dark(#fff,#191d2a);--wash:light-dark(#eef2ff,#232839);
+--ink:light-dark(#0f1530,#eef0fa);--quiet:light-dark(#4f5878,#aab2cf);--rule:light-dark(#d2d8ea,#363d56);
+--field:light-dark(#1f3fc4,#1b2f8a);--on:#fff;--onq:light-dark(#d9e1ff,#c3cdf7);--mark:light-dark(#cbd7ff,#2d418f);
+--strip:light-dark(#0f1530,#0a0d18);--pen:light-dark(#d0122c,#ff8f8a);
 --upsc:light-dark(#b4d6ff,#23486f);--ssc:light-dark(#ffe635,#645a08);--mba:light-dark(#ffb6d8,#7a2c55);--bank:light-dark(#9fe9e4,#125a57);--psc:light-dark(#ffc88c,#7c4a17);--jud:light-dark(#d9c9ff,#4d3b85);--rail:light-dark(#dcef7c,#50590f);--def:light-dark(#ffb8a8,#7c3429);--teach:light-dark(#c3e3cf,#2e5842);--other:light-dark(#dfdbcd,#4c4a41)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -31,7 +31,7 @@ h1{font-size:clamp(2rem,4.7vw,3.25rem);line-height:1.04;font-weight:800;font-str
 h2{font-size:1.6rem;line-height:1.12;font-weight:800;font-stretch:80%}h3{font-size:1.05rem;line-height:1.3;font-weight:700}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
 button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--pen);outline-offset:2px;border-radius:3px}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px;border-radius:3px}.field :focus-visible{outline-color:var(--on)}.sheet :focus-visible{outline-color:var(--pen)}
 .wrap{max-width:1240px;margin-inline:auto;padding-inline:max(16px,3vw)}
 .quiet{color:var(--quiet)}
 /* header */
@@ -40,20 +40,20 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .brand{font-weight:800;font-stretch:80%;font-size:1.3rem;line-height:1;text-decoration:none;white-space:nowrap}
 nav{display:flex;gap:clamp(8px,1.7vw,24px);flex:1}
 nav a{display:flex;align-items:center;min-height:44px;padding-inline:4px;text-decoration:none;font-weight:600;white-space:nowrap}
-nav a[aria-current]{background:linear-gradient(transparent 27%,var(--field) 27%,var(--field) 73%,transparent 73%)}
+nav a[aria-current]{background:linear-gradient(transparent 27%,var(--mark) 27%,var(--mark) 73%,transparent 73%)}
 .ui{font-size:.875rem;color:var(--quiet);white-space:nowrap}
 .cats{border-bottom:1px solid var(--rule)}
 .cats .wrap{padding-inline-start:calc(max(16px,3vw) - 9px);display:flex;gap:4px 2px;overflow-x:auto;scrollbar-width:none;padding-block:6px}
 .cats button{flex:none;min-height:44px;padding:0 9px;border:0;background:none;white-space:nowrap}
 .cats button span{padding:1px 5px;background:linear-gradient(transparent 58%,var(--c,transparent) 58%,var(--c,transparent) 94%,transparent 94%)}
 .cats button[aria-pressed=true] span{background:var(--ink);color:var(--paper);font-weight:600;padding:5px 9px;border-radius:4px}
-/* yellow field */
+/* blue field */
 .field{background:var(--field);color:var(--on);padding-block:clamp(20px,2.6vw,36px)}
-.field .quiet{color:var(--onq)}
+.field .quiet{color:var(--onq)}.sheet .quiet{color:var(--quiet)}
 .lead{margin-top:10px;max-width:68ch}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1.5px solid currentColor;border-radius:5px;background:none;font-weight:600;text-decoration:none;white-space:nowrap}
-.solid{background:var(--on);border-color:var(--on);color:light-dark(#fff,#1c1b18)}
+.solid{background:var(--on);border-color:var(--on);color:var(--field)}
 .txt{min-height:44px;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
 .txt:hover{text-decoration-thickness:2px}
 /* planner */
@@ -103,7 +103,7 @@ aside li a{font-weight:700}aside h2{padding-bottom:8px;border-bottom:2px solid v
 aside li span{grid-column:1/-1;font-size:.9375rem}
 .picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .fol{min-height:44px;padding:0 12px;border:1.5px solid var(--rule);border-radius:5px;background:none;font-weight:600;white-space:nowrap}
-.field .fol{border-color:currentColor}.fol[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.field .fol{border-color:currentColor}.fol[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}.field .fol[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--field)}
 .empty{padding:18px 0;max-width:60ch}
 /* filters */
 .filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
@@ -122,7 +122,7 @@ input[type=search],select,textarea{width:100%;min-height:46px;padding:0 12px;bor
 .dd{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:0 18px;padding:12px 0;border-top:1px solid var(--rule)}
 .dd>div:first-child b{display:block;font-size:1.9rem;line-height:1;font-weight:800;font-stretch:76%}.dd>div:first-child{font-size:.875rem;color:var(--quiet)}.dd>div:first-child b{color:var(--ink)}
 .dd li{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;padding:3px 0}.dd li a{font-weight:700}
-.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.seg button{min-height:44px;padding:0 14px;border:1.5px solid var(--on);border-radius:5px;background:none;font-weight:600}.seg button[aria-pressed=true]{background:var(--on);color:light-dark(#fff,#1c1b18)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.seg button{min-height:44px;padding:0 14px;border:1.5px solid var(--on);border-radius:5px;background:none;font-weight:600}.seg button[aria-pressed=true]{background:var(--on);color:var(--field)}
 /* directory */
 .dir{margin-top:38px}.dir:first-child{margin-top:0}.dir ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,25rem),1fr));gap:0 clamp(28px,4vw,60px);margin-top:10px}
 .dir li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:start;padding:12px 0;border-top:1px solid var(--rule)}.dir li a{font-weight:700}
