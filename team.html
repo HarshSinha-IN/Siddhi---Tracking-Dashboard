@@ -148,6 +148,9 @@ textarea{padding:10px 12px;min-height:9rem;margin-top:12px}
 .filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters>*{grid-column:auto}.filters>:first-child,.filters>:last-child{grid-column:1/-1}
 .acts{gap:0 12px}.acts .btn{padding:0 11px}.tl li{grid-template-columns:minmax(0,1fr) auto;padding:10px 0}.tl li>:first-child{grid-column:1/-1}
 .runs li{grid-template-columns:minmax(0,1fr)}}
+aside li .nums{min-height:0;font-size:.9375rem;white-space:nowrap}#tg-more{margin-top:20px}#tg-feed>.g:first-child{margin-top:0}
+.also .txt{min-height:0}#tg-form{grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr))}@media(max-width:760px){#tg-form{grid-template-columns:repeat(2,minmax(0,1fr))}#tg-form>:last-child{grid-column:auto}}
+@media(max-width:900px){.bar{top:-46px}.bar .wrap{flex-wrap:wrap;gap:0}.brand{display:flex;align-items:center;height:46px;flex:1 0 auto}nav{order:3;flex:0 0 100%}}@media(max-width:620px){nav a[href="#checks"]{display:none}}
 .ui a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink)}.foot .row{margin-top:6px}.foot a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 @media(max-width:620px){.brand{flex:1 0 auto}}
 :root{--own:light-dark(#1f3fc4,#8ea6ff);--rest:light-dark(#8793b6,#626d92)}
@@ -230,7 +233,7 @@ const watch=id=>'https://www.youtube.com/watch?v='+encodeURIComponent(id);
 const KIND={video:'Video',short:'Short',live:'Live class',upcoming:'Scheduled'};
 
 let D=null,C={},own={},key='',raf=0;
-const S={view:'overview',bar:'typ',q:'',ch:'',kind:'',by:'gain',shown:24,tag:'x',names:false,fresh:false,tq:'',tshown:30,sall:false,tele:'subs'};
+const S={view:'overview',bar:'typ',q:'',ch:'',kind:'',by:'gain',shown:24,tag:'x',names:false,fresh:false,tq:'',tshown:30,sall:false,tele:'reach'};
 
 /* ---------- the lock ---------- */
 const bytes=k=>Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-k.length%4)%4)),c=>c.charCodeAt(0));
@@ -264,7 +267,7 @@ const seg=(l,v,set,cls,label)=>el('div',{class:'seg '+(cls||''),role:'group','ar
 const none=t=>el('p',{class:'empty quiet'},t);
 function bars(rows,say,cls){
  const max=Math.max(...rows.map(r=>r.v),1e-9);
- return el('ul',{class:'bars '+(cls||'')},rows.map(r=>el('li',{class:r.me?'me':''},el('div',{class:'who'},r.url?out(r.url,r.name):el('b',{},r.name),r.sub&&el('span',{},r.sub)),el('div',{class:'lane',title:r.name+': '+(r.full||say(r.v))},el('i',{css:'--w:'+(r.v/max).toFixed(4)}),el('span',{},say(r.v))))));
+ return el('ul',{class:'bars '+(cls||'')},rows.map(r=>el('li',{class:r.me?'me':''},el('div',{class:'who'},r.url?out(r.url,r.name):el('b',{},r.name),r.sub&&el('span',{},r.sub)),el('div',{class:'lane',title:r.name+': '+(r.full||say(r.v))},el('i',{css:'--w:'+Math.max(0,r.v/max).toFixed(4)}),el('span',{},say(r.v))))));
 }
 
 /* ---------- overview ---------- */
@@ -348,16 +351,19 @@ function instagram(){
 }
 
 /* ---------- telegram ---------- */
-const TM=[['subs','Members','People who follow the channel.'],['views','Views on a post','Views on a typical post, one to seven days old.'],['reach','Reach','Views on a typical post for every 100 members.'],['day','Posts a day','Posts a day over the last week.']],TK={key:'Answer key',notice:'Notice',rti:'RTI reply',result:'Result',admit:'Admit card'};
+const TM=[['reach','Views per 100 members','Views on a typical post, one to seven days old, for every 100 members. It shows how much of its audience a channel still reaches.'],['subs','Members','People who follow the channel.'],['views','Views on a post','Views on a typical post, one to seven days old.'],['day','Posts a day','Posts a day over the last week.']],TK={key:'Answer key',notice:'Notice',rti:'RTI reply',result:'Result',admit:'Admit card',promo:'Class or offer',study:'Study material'};
+const reach=c=>c.views&&c.subs?c.views/c.subs*100:null,gained=c=>{const h=c.h||[];return h.length>1?h[h.length-1][1]-h[Math.max(0,h.length-29)][1]:null};
 function telegram(){
  const t=D.tele||{},l=(t.chans||[]).filter(c=>c.subs),me=l.find(c=>c.group==='own');
  if(!l.length)return[hero(el('h1',{},'Telegram')),body(none('The Telegram channels have not been read yet.'))];
- const m=TM.find(x=>x[0]===S.tele),val=c=>S.tele==='reach'?(c.views?c.views/c.subs*100:null):c[S.tele],say=S.tele==='reach'||S.tele==='day'?v=>v<10?v.toFixed(1).replace(/\.0$/,''):full(v):small,G={own:'Own channel',rival:'Rival',other:'Not a rival'};
- const rows=l.filter(c=>val(c)!=null).sort((a,b)=>val(b)-val(a)).map(c=>({name:c.name,url:'https://t.me/'+c.id,me:c===me,v:val(c),sub:G[c.group]||''})),big=[...l].sort((a,b)=>b.subs-a.subs)[0];
- return[hero(el('h1',{},me?own.name+' has '+small(me.subs)+' members, '+big.name+' '+small(big.subs):'Telegram channels compared'),el('p',{class:'lead'},'Read '+at(t.at)+'. The posts themselves are on the ',el('a',{href:'./#telegram'},'Telegram page of the site'),'.')),
-  body(sec('Channels compared',seg(TM.map(x=>x.slice(0,2)),S.tele,k=>S.tele=k,'on','Compare Telegram by'),el('p',{class:'why'},m[2]),bars(rows,say)),
-   sec('What they posted in the last seven days',el('div',{class:'tbl wide',tabIndex:0,role:'group','aria-label':'What the channels posted'},el('table',{},el('thead',{},el('tr',{},['Channel','Posts','Answer keys','Notices','RTI replies','Results','Admit cards','Classes and offers'].map(x=>el('th',{scope:'col'},x)))),el('tbody',{},l.map(c=>el('tr',{class:c===me?'me':''},el('th',{scope:'row'},c.name+(c.days?' (last '+c.days.toFixed(1).replace(/\.0$/,'')+' days)':'')),[c.n,...['key','notice','rti','result','admit','promo'].map(k=>c.mix?.[k])].map(v=>el('td',{},String(v||0))))))))),
-   (t.top||[]).length&&sec('Most viewed posts of the week',el('ul',{class:'v2'},t.top.map(p=>el('li',{class:'vid'},el('div',{class:'top'},el('b',{class:p.ch===me?.id?'me':''},l.find(c=>c.id===p.ch)?.name||p.ch),TK[p.kind]&&el('span',{},TK[p.kind]),el('span',{},cap(at(p.at)))),out(p.url,p.t),el('div',{class:'num'},el('span',{},el('b',{},full(p.v)),' views')))))))];
+ const grown=l.filter(c=>gained(c)!=null),from=grown.length?grown.map(c=>c.h[Math.max(0,c.h.length-29)][0]).sort()[0]:'',TMS=grown.length>1?[...TM,['grow','New members','Members gained since '+dm(from)+'.']]:TM;
+ const m=TMS.find(x=>x[0]===S.tele)||TMS[0],val=c=>m[0]==='reach'?reach(c):m[0]==='grow'?gained(c):c[m[0]],one=v=>v<9.95?v.toFixed(1).replace(/\.0$/,''):full(v),say=m[0]==='reach'||m[0]==='day'?one:m[0]==='grow'?v=>(v>0?'+':'')+small(v):small,G={own:'Own channel',rival:'Rival',other:'Not a rival'};
+ const rows=l.filter(c=>val(c)!=null).sort((a,b)=>val(b)-val(a)).map(c=>({name:c.name,url:'https://t.me/'+c.id,me:c===me,v:val(c),sub:G[c.group]||''})),open=l.filter(c=>!c.closed),shut=l.filter(c=>c.closed);
+ const big=l.filter(c=>c.group==='rival'&&reach(c)!=null).sort((a,b)=>b.subs-a.subs).slice(0,3),KS=['key','notice','rti','result','admit','promo','study','talk'];
+ return[hero(el('h1',{},me&&reach(me)!=null?own.name+' gets '+one(reach(me))+' views for every 100 members':'Telegram channels compared'),el('p',{class:'lead'},(big.length?list(big.map((c,i)=>c.name+(i?' ':' gets ')+one(reach(c))))+'. ':'')+'Read '+at(t.at)+'. The posts themselves are on the ',el('a',{href:'./#telegram'},'Telegram page of the site'),'.')),
+  body(sec('Channels compared',seg(TMS.map(x=>x.slice(0,2)),m[0],k=>S.tele=k,'on','Compare Telegram by'),el('p',{class:'why'},m[2]),bars(rows,say)),
+   open.length&&sec('What they posted in the last seven days',shut.length&&el('p',{class:'why'},list(shut.map(c=>c.name))+(shut.length===1?' lets its posts be read in Telegram only, so just its':' let their posts be read in Telegram only, so just their')+' pace and views are known.'),el('div',{class:'tbl wide',tabIndex:0,role:'group','aria-label':'What the channels posted'},el('table',{},el('thead',{},el('tr',{},['Channel','Posts','Answer keys','Notices','RTI replies','Results','Admit cards','Classes, offers','Study material','Other'].map(x=>el('th',{scope:'col'},x)))),el('tbody',{},open.map(c=>el('tr',{},el('th',{scope:'row'},c.name+(c.days?' (last '+c.days.toFixed(1).replace(/\.0$/,'')+' days)':'')),[c.n,...KS.map(k=>c.mix?.[k])].map(v=>el('td',{},String(v||0))))))))),
+   (t.top||[]).length&&sec('Most viewed posts of the week',el('ul',{class:'v2'},t.top.map(p=>el('li',{class:'vid'},el('div',{class:'top'},el('b',{},l.find(c=>c.id===p.ch)?.name||p.ch),TK[p.kind]&&el('span',{},TK[p.kind]),el('span',{},cap(at(p.at)))),out(p.url,p.t),el('div',{class:'num'},el('span',{},el('b',{},full(p.v)),' views')))))))];
 }
 
 /* ---------- painting ---------- */

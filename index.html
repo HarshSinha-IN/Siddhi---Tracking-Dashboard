@@ -155,6 +155,9 @@ textarea{padding:10px 12px;min-height:9rem;margin-top:12px}
 .filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters>*{grid-column:auto}.filters>:first-child,.filters>:last-child{grid-column:1/-1}
 .acts{gap:0 12px}.acts .btn{padding:0 11px}.tl li{grid-template-columns:minmax(0,1fr) auto;padding:10px 0}.tl li>:first-child{grid-column:1/-1}
 .runs li{grid-template-columns:minmax(0,1fr)}}
+aside li .nums{min-height:0;font-size:.9375rem;white-space:nowrap}#tg-more{margin-top:20px}#tg-feed>.g:first-child{margin-top:0}
+.also .txt{min-height:0}#tg-form{grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr))}@media(max-width:760px){#tg-form{grid-template-columns:repeat(2,minmax(0,1fr))}#tg-form>:last-child{grid-column:auto}}
+@media(max-width:900px){.bar{top:-46px}.bar .wrap{flex-wrap:wrap;gap:0}.brand{display:flex;align-items:center;height:46px;flex:1 0 auto}nav{order:3;flex:0 0 100%}}@media(max-width:620px){nav a[href="#checks"]{display:none}}
 .ui a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink)}.foot .row{margin-top:6px}.foot a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 @media(max-width:620px){.brand{flex:1 0 auto}}
 </style>
@@ -162,7 +165,7 @@ textarea{padding:10px 12px;min-height:9rem;margin-top:12px}
 <body>
 <header class="bar"><div class="wrap">
 <a class="brand" href="#today">Exam notice portal</a>
-<nav id="nav" aria-label="Views"><a href="#today">Today</a><a href="#notices">Notices</a><a href="#apply">Apply</a><a href="#dates">Dates</a><a href="#exams">Exams</a><a href="#checks">Checks</a></nav>
+<nav id="nav" aria-label="Views"><a href="#today">Today</a><a href="#notices">Notices</a><a href="#telegram">Telegram</a><a href="#apply">Apply</a><a href="#dates">Dates</a><a href="#exams">Exams</a><a href="#checks">Checks</a></nav>
 <span class="ui">Not an official site</span>
 </div></header>
 <div class="cats"><div class="wrap" id="cats" role="group" aria-label="Exam group"></div></div>
@@ -182,7 +185,7 @@ textarea{padding:10px 12px;min-height:9rem;margin-top:12px}
  </div></div>
  <div class="wrap body two">
   <section><div class="head"><h2>Latest notices</h2><button class="txt" id="seen" hidden></button></div><div id="latest"></div></section>
-  <aside><section id="mine"></section><section id="opening"></section></aside>
+  <aside><section id="mine"></section><section id="opening"></section><section id="tg-new" hidden></section></aside>
  </div>
 </section>
 
@@ -193,6 +196,16 @@ textarea{padding:10px 12px;min-height:9rem;margin-top:12px}
   <div><label for="f-show">Show</label><select id="f-show"><option value="">All notices</option><option value="new">New ones</option><option value="official">Official links only</option><option value="saved">Saved</option></select></div></form>
  </div></div>
  <div class="wrap body"><div id="feed"></div><button class="btn" id="more" hidden>Show more</button></div>
+</section>
+
+<section id="v-telegram" hidden>
+ <div class="field"><div class="wrap"><h1 id="tg-h">From Telegram</h1><p class="lead">Answer keys, notices and RTI replies that exam channels post on Telegram. A post is the channel’s own word, not an official notice. An official link opens the exam body’s own site. A login page is on the site of the company that holds the exam for it.</p>
+  <div class="seg" id="tg-kinds" role="group" aria-label="Type of post"></div>
+  <form class="filters" id="tg-form"><div><label for="t-q">Search posts</label><input type="search" id="t-q" placeholder="Exam, body or word" autocomplete="off"></div>
+  <div><label for="t-ch">Channel</label><select id="t-ch"></select></div>
+  <div><label for="t-show">Show</label><select id="t-show"><option value="">All posts</option><option value="direct">With an official link or login page</option></select></div></form>
+ </div></div>
+ <div class="wrap body two"><section><div id="tg-feed"></div><button class="btn" id="tg-more" hidden>Show more</button></section><aside><section id="tg-side"></section></aside></div>
 </section>
 
 <section id="v-apply" hidden><div class="field"><div class="wrap"><h1 id="apply-h">Applications</h1><p class="lead" id="apply-p"></p></div></div><div class="wrap body" id="apply-b"></div></section>
@@ -218,7 +231,7 @@ const KIND={open:'Applications',exam:'Exam date',admit:'Admit card',key:'Answer 
 const STATE={AP:'Andhra Pradesh',AS:'Assam',BR:'Bihar',CG:'Chhattisgarh',DL:'Delhi',GA:'Goa',GJ:'Gujarat',HR:'Haryana',HP:'Himachal Pradesh',JK:'Jammu and Kashmir',JH:'Jharkhand',KA:'Karnataka',KL:'Kerala',MP:'Madhya Pradesh',MH:'Maharashtra',OD:'Odisha',PB:'Punjab',RJ:'Rajasthan',TN:'Tamil Nadu',TG:'Telangana',UK:'Uttarakhand',UP:'Uttar Pradesh',WB:'West Bengal'};
 const PICKS={ssc:/^ssc-(cgl|chsl)\b/,upsc:/^upsc-cse\b/,mba:/^(cat|xat)-\d/,bank:/^(ibps|sbi)-(po|clerk)\b/,psc:/^(uppsc-pcs|mppsc-sse|bpsc-\d+)/,jud:/(pcs-j|civil-judge)\b/,rail:/^rrb-(ntpc|group-d)\b/,teach:/^(ugc-net|ctet)\b/};
 const OFFICIAL=/(^|\.)(gov\.in|nic\.in|ac\.in|bank\.in|ibps\.in|nabard\.org|licindia\.in|rbi\.org\.in|xatonline\.in|snaptest\.org|mahacet\.org|maharashtracet\.org|sscer\.org|allahabadhighcourt\.in|orientalinsurance\.org\.in|rrc-wr\.com|rrcer\.org|allindiabarexamination\.com|atmaaims\.com|aima\.in|nationallawuniversitydelhi\.in|mba\.com|cspc\.co\.in|oav\.edu\.in)$/;
-const VIEWS=['today','notices','apply','dates','exams','exam','checks'];
+const VIEWS=['today','notices','telegram','apply','dates','exams','exam','checks'];
 
 const $=i=>document.getElementById(i);
 const el=(tag,p={},...kids)=>{const n=document.createElement(tag);for(const[k,v]of Object.entries(p)){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k==='css')n.style.cssText=v;else if(k==='click')n.addEventListener('click',v);else if(/^(data-|aria-)|^(role|for)$/.test(k))n.setAttribute(k,v);else n[k]=v}n.append(...kids.flat(9).filter(x=>x!=null&&x!==false&&x!==''));return n};
@@ -355,7 +368,7 @@ function vToday(){
  const ids=Object.keys(D.follow).filter(i=>D.follow[i]&&D.exams.has(i)),mine=ids.map(i=>[i,D.exams.get(i),events.find(e=>e.id===i&&e.end!==undefined?e.id===i&&e.end>=t:e.id===i&&e.day>=t)]).sort((a,b)=>(a[2]?.day??1e9)-(b[2]?.day??1e9));
  $('mine').replaceChildren(el('h2',{},'Your exams'),mine.length?el('ul',{},mine.map(([i,e,x])=>el('li',{},el('a',{href:'#exam-'+i},e.name),el('span',{class:'quiet'},x?says(x)+(x.end>x.day?'':', '+date(x.day)):e.stage||'No dates yet')))):el('div',{},el('p',{class:'empty quiet'},'Follow an exam and its next date stays here, in this browser.'),el('div',{class:'picks'},picks().map(i=>el('button',{class:'fol','aria-pressed':'false','aria-label':'Follow '+D.exams.get(i).name,'data-f':'p'+i,click:()=>setFollow(i,true)},D.exams.get(i).short)))));
  const op=events.filter(e=>pass(e)&&(e.type==='open'||e.type==='notify')&&e.day>t);const seen=new Set(),soon=op.filter(e=>{const k=e.id+e.day;if(seen.has(k))return false;seen.add(k);return true}).slice(0,7);
- $('opening').hidden=!soon.length;$('opening').replaceChildren(el('h2',{},'Opening next'),el('ul',{},soon.map(e=>el('li',{},title(e),el('span',{class:'quiet'},(e.type==='notify'?e.label:says(e))+', '+date(e.day))))));
+ tgToday();$('opening').hidden=!soon.length;$('opening').replaceChildren(el('h2',{},'Opening next'),el('ul',{},soon.map(e=>el('li',{},title(e),el('span',{class:'quiet'},(e.type==='notify'?e.label:says(e))+', '+date(e.day))))));
 }
 
 /* ---------- notices ---------- */
@@ -370,6 +383,62 @@ function vNotices(){
 }
 function options(s,l,v){const k=JSON.stringify(l);if(s.dataset.k!==k){s.dataset.k=k;s.replaceChildren(...l.map(([a,b])=>el('option',{value:a},b)))}if(s.value!==v)s.value=v}
 
+/* ---------- telegram ---------- */
+const TGK={key:'Answer key',rti:'RTI reply',notice:'Notice',result:'Result',admit:'Admit card'},TGS={key:'Answer keys',rti:'RTI replies',notice:'Notices',result:'Results',admit:'Admit cards'};
+const T={q:'',kind:'',ch:'',show:'',shown:30,list:[],chans:new Map(),open:new Set(),made:'',failed:false};
+const tgOk=x=>x&&typeof x.title==='string'&&CAT[x.cat]&&TGK[x.kind]&&T.chans.has(x.ch)&&/^\d+$/.test(x.n)&&!isNaN(new Date(x.at));
+const tgUrl=x=>'https://t.me/'+x.ch+'/'+x.n,tgDay=x=>{const t=new Date(x.at);return Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/DAY};
+/* doc: a page of an official site, and home when it is only the site's front page. login: a page of the company that holds the exam */
+const tgDoc=x=>x.doc&&OFFICIAL.test(host(x.doc))?x.doc:'',tgLogin=x=>x.login&&/(^|\.)(digialm|cbexams)\.com$/.test(host(x.login))?x.login:'';
+const tgHome=x=>{const d=tgDoc(x);return d&&/^https?:\/\/[^/?#]+\/?$/.test(d)?d:''},tgLink=x=>tgHome(x)?tgLogin(x):tgDoc(x)||tgLogin(x);
+const tgAlso=x=>(x.also||[]).map(i=>/^(\w+)\/(\d+)$/.exec(i)).filter(m=>m&&T.chans.has(m[1])).map(m=>({name:T.chans.get(m[1]).name,ch:m[1],n:m[2]}));
+async function loadTg(){
+ try{
+  const r=await fetch('telegram.json',{cache:'no-cache'});if(!r.ok)throw new Error(r.status);
+  const x=await r.json();if(!x.made||!Array.isArray(x.posts)||!Array.isArray(x.channels))throw new Error('data');T.failed=false;if(x.made===T.made)return;
+  T.chans=new Map(x.channels.filter(c=>/^\w+$/.test(c?.id)).map(c=>[c.id,c]));T.list=x.posts.filter(tgOk).sort((a,b)=>b.at.localeCompare(a.at));T.made=x.made;paint();
+ }catch{if(!T.made){T.failed=true;paint()}}
+}
+function tgOthers(x){
+ const l=tgAlso(x),all=T.open.has(x.id)||l.length<5,show=all?l:l.slice(0,3),rest=l.length-show.length;if(!l.length)return'';
+ const parts=show.map(c=>out(tgUrl(c),c.name));if(rest)parts.push(el('button',{class:'txt','aria-label':'Show '+count(rest,'more channel','more channels')+' with this post','data-f':'o'+x.id,click:()=>{T.open.add(x.id);paint()}},rest+' more'));
+ return el('p',{class:'quiet also'},'Also posted by ',parts.flatMap((p,i)=>[i?i===parts.length-1?' and ':', ':'',p]),'.');
+}
+function tgPost(x,month){
+ const d=tgDoc(x),home=tgHome(x),link=tgLink(x),n=+x.files||0;
+ return el('li',{class:'note'},
+  el('div',{class:'top'},tag(x.cat),el('span',{},TGK[x.kind]),el('span',{class:'quiet'},T.chans.get(x.ch).name+', '+(month?date(tgDay(x)):clock(new Date(x.at))))),
+  out(link||tgUrl(x),x.title,{class:'t'}),x.text&&el('p',{},x.text),tgOthers(x),
+  el('div',{class:'meta'},link?el('span',{class:'off'},(link===d?'Official link: ':'Login page: ')+host(link)):el('span',{},n>1?n+' files in the channel':x.file==='file'?'File in the post':x.file?'Picture in the post':'Text only'),
+   out(tgUrl(x),'Open the post'),home&&out(home,'Official site: '+host(home)),x.exam&&D.exams.has(x.exam)&&S.view!=='exam'&&el('a',{href:'#exam-'+x.exam},'All dates'),
+   el('button',{class:'txt','aria-label':'Copy: '+x.title,'data-f':'t'+x.id,click:e=>copy(e.currentTarget,x.title+(x.text?'\n'+x.text:'')+'\n'+(link?(link===d?'Official: ':'Login page: ')+link+'\n':'')+'Telegram: '+tgUrl(x))},'Copy')));
+}
+/* by day, or by month for RTI replies, which are few and spread over a year */
+function tgDays(l,month){
+ const g=new Map();for(const x of l){const t=new Date(x.at),n=month?new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric'}).format(t):tgDay(x);g.has(n)?g.get(n).push(x):g.set(n,[x])}
+ return[...g].map(([n,l])=>{const r=month?'':near(n);return el('section',{class:'g'},el('h3',{},month?n:(r?r+', ':'')+date(n,!r||n!==today())),el('ul',{},l.map(x=>tgPost(x,month))))});
+}
+const tgWait=t=>T.failed?'The Telegram posts could not be loaded. Check your connection, then reload the page.':!T.made?'Loading the posts':t;
+function vTelegram(){
+ const w=plain(T.q).split(' ').filter(Boolean),some=T.q||T.kind||T.ch||T.show,has=(x,i)=>x.ch===i||tgAlso(x).some(c=>c.ch===i),all=T.list.filter(pass);
+ const near_=all.filter(x=>(!T.ch||has(x,T.ch))&&(!T.show||tgLink(x))&&w.every(k=>plain([x.title,x.text,T.chans.get(x.ch).name,CAT[x.cat],TGK[x.kind],D.exams.get(x.exam)?.name].join(' ')).includes(k))),l=T.kind?near_.filter(x=>x.kind===T.kind):near_;
+ $('tg-h').textContent=!T.made?'From Telegram':some?count(l.length,'post matches','posts match'):count(l.length,'post','posts')+' from Telegram'+(S.cat==='all'?'':S.cat==='mine'?' for your exams':' for '+CAT[S.cat]);
+ $('tg-kinds').replaceChildren(...[['','All'],...Object.entries(TGS)].map(([k,v])=>el('button',{'aria-pressed':String(T.kind===k),'data-f':'k'+k,click:()=>{T.kind=k;T.shown=30;paint()}},v+(T.made?' '+near_.filter(x=>!k||x.kind===k).length:''))));
+ $('tg-feed').replaceChildren(...(l.length?tgDays(l.slice(0,T.shown),T.kind==='rti'):[blank(tgWait(some?'Nothing matches these filters.':'No posts here yet.'))]));$('tg-more').hidden=l.length<=T.shown;
+ options($('t-ch'),[['','All channels'],...[...T.chans.values()].filter(c=>!c.closed).map(c=>[c.id,c.name])],T.ch);
+ const n=i=>all.filter(x=>has(x,i)).length;
+ $('tg-side').hidden=!T.made;$('tg-side').replaceChildren(el('h2',{},'Channels read'),el('ul',{},[...T.chans.values()].map(c=>el('li',{},out('https://t.me/'+c.id,c.name),n(c.id)?el('button',{class:'txt nums','aria-label':'Show '+count(n(c.id),'post','posts')+' from '+c.name,'data-f':'h'+c.id,click:()=>{T.ch=c.id;T.shown=30;paint();scrollTo(0,0)}},count(n(c.id),'post','posts')):el('span',{class:'quiet',css:'grid-column:auto'},c.closed?'In Telegram only':'None yet'),c.about&&el('span',{class:'quiet'},c.about)))),el('p',{class:'quiet',css:'padding-top:12px'},'Read '+when(T.made)+'. Classes, offers and quizzes are left out. “In Telegram only” means that the channel lets nobody read its posts on the web.'));
+}
+function tgBind(){
+ let w;$('t-q').oninput=e=>{T.q=e.target.value;T.shown=30;clearTimeout(w);w=setTimeout(paint,120)};$('tg-form').onsubmit=e=>e.preventDefault();$('tg-more').onclick=()=>{T.shown+=30;paint()};
+ for(const[i,k]of[['t-ch','ch'],['t-show','show']])$(i).onchange=e=>{T[k]=e.target.value;T.shown=30;paint()};
+}
+/* the newest posts beside today's notices, and all posts on an exam's own page */
+function tgToday(){
+ const l=T.list.filter(pass).slice(0,5);$('tg-new').hidden=!l.length;
+ $('tg-new').replaceChildren(el('h2',{},'From Telegram'),el('ul',{},l.map(x=>el('li',{},out(tgLink(x)||tgUrl(x),x.title,{css:'grid-column:1/-1'}),el('span',{class:'quiet'},TGK[x.kind]+', '+T.chans.get(x.ch).name+', '+(near(tgDay(x)).toLowerCase()||sm(tgDay(x))))))),el('p',{css:'padding-top:12px'},el('a',{href:'#telegram'},'All Telegram posts')));
+}
+const tgExam=()=>{const l=T.list.filter(x=>x.exam===S.exam);return l.length?el('section',{class:'sec'},el('h2',{},'On Telegram'),tgDays(l)):''};
 /* ---------- applications ---------- */
 function win(w,open){
  const t=today(),k=(open?w.to:w.from)-t,word=k===0?'Today':k===1?'Tomorrow':'';
@@ -415,7 +484,7 @@ function vExam(){
  $('exam-b').replaceChildren(el('div',{},
   el('section',{class:'sec'},el('h2',{},'Dates'),ds.length?el('ul',{class:'tl'},ds.map(x=>{const was=(x.b??x.a)<t,at=x.kind==='apply'?x.b??x.a:x.a??x.b;return el('li',{class:was?'was':''},el('b',{class:!was&&x.kind==='exam'?'pen':''},cap(span(x.a,x.b))),el('span',{},x.label+(x.maybe?' (tentative)':'')),was?el('span',{},'Over'):out(gcal((x.kind==='apply'?'Last date: ':'')+e.name+', '+x.label,at,x.kind==='apply'?null:x.b,e.site||''),'Add to calendar'))})):blank('No dates are announced yet.')),
   e.note&&el('section',{class:'sec'},el('h2',{},'Good to know'),el('p',{css:'max-width:68ch'},e.note)),
-  el('section',{class:'sec'},el('h2',{},'Notices'),list.length?groups(list):blank('No separate notice is saved for this exam yet.'))),
+  el('section',{class:'sec'},el('h2',{},'Notices'),list.length?groups(list):blank('No separate notice is saved for this exam yet.')),tgExam()),
   el('aside',{},el('section',{},el('h2',{},'At a glance'),el('ul',{},[['Run by',e.body],['Group',CAT[e.cat]],e.state&&['State',STATE[e.state]],e.posts&&['Posts',e.posts.toLocaleString('en-IN')],num(e.on)!=null&&['Details as of',date(num(e.on))]].filter(Boolean).map(([k,v])=>el('li',{},el('span',{css:'grid-column:auto',class:'quiet'},k),el('b',{},v))))),
    (e.sources||[]).length?el('section',{class:'src'},el('h2',{},'Where this comes from'),el('div',{css:'padding-top:8px'},(e.sources||[]).map(u=>el('div',{},out(u,host(u)))))):''));
 }
@@ -432,7 +501,7 @@ function vChecks(){
 }
 
 /* ---------- painting ---------- */
-const PAINT={today:vToday,notices:vNotices,apply:vApply,dates:vDates,exams:vExams,exam:vExam,checks:vChecks};
+const PAINT={today:vToday,notices:vNotices,telegram:vTelegram,apply:vApply,dates:vDates,exams:vExams,exam:vExam,checks:vChecks};
 function render(){
  const f=document.activeElement?.dataset?.f;
  $('cats').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===S.cat)));
@@ -475,9 +544,9 @@ async function load(){
  }catch{if(!loaded()){D.failed=true;paint()}}
 }
 for(const k of['follow','saved']){const v=store.get(k);if(v?.ids)D[k]=v.ids}D.seen=store.get('seen')?.at||null;
-bind();route();load();try{if(localStorage.getItem('enp-team'))document.querySelector('.ui').replaceChildren(el('a',{href:'team.html'},'Team area'))}catch{}
+bind();tgBind();route();load();loadTg();try{if(localStorage.getItem('enp-team'))document.querySelector('.ui').replaceChildren(el('a',{href:'team.html'},'Team area'))}catch{}
 setTimeout(()=>{if(!loaded()){D.slow=true;paint()}},8000);
-setInterval(()=>{if(!document.hidden)load()},3e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});addEventListener('online',load);
+setInterval(()=>{if(!document.hidden){load();loadTg()}},3e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden){load();loadTg()}});addEventListener('online',()=>{load();loadTg()});
 /* another tab of this site changed what is followed or saved */
 addEventListener('storage',e=>{const k=/^enp-(follow|saved|seen)$/.exec(e.key||'')?.[1];if(!k)return;const v=store.get(k);D[k]=k==='seen'?v?.at||null:v?.ids||{};paint()});
 }
