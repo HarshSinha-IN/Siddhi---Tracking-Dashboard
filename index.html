@@ -155,6 +155,8 @@ textarea{padding:10px 12px;min-height:9rem;margin-top:12px}
 .filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters>*{grid-column:auto}.filters>:first-child,.filters>:last-child{grid-column:1/-1}
 .acts{gap:0 12px}.acts .btn{padding:0 11px}.tl li{grid-template-columns:minmax(0,1fr) auto;padding:10px 0}.tl li>:first-child{grid-column:1/-1}
 .runs li{grid-template-columns:minmax(0,1fr)}}
+.ui a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink)}.foot .row{margin-top:6px}.foot a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+@media(max-width:620px){.brand{flex:1 0 auto}}
 </style>
 </head>
 <body>
@@ -204,7 +206,7 @@ textarea{padding:10px 12px;min-height:9rem;margin-top:12px}
 <section id="v-checks" hidden><div class="field"><div class="wrap"><h1 id="checks-h">Checks</h1><p class="lead" id="checks-p"></p></div></div><div class="wrap body" id="checks-b"></div></section>
 </main>
 
-<footer class="foot"><div class="wrap"><p>This is an independent site. It is not run by, or connected with, any exam body, board or bank. AI collects the notices and sums them up every hour, so they can contain mistakes. One marked Official links to the body's own site. One marked Reported comes from a news or exam-news site. Always confirm on the official site before you apply, travel or pay a fee.</p></div></footer>
+<footer class="foot"><div class="wrap"><p>This is an independent site. It is not run by, or connected with, any exam body, board or bank. AI collects the notices and sums them up every hour, so they can contain mistakes. One marked Official links to the body's own site. One marked Reported comes from a news or exam-news site. Always confirm on the official site before you apply, travel or pay a fee.</p><div class="row"><a href="#checks">When this site checks</a><a href="team.html">Team area</a></div></div></footer>
 <noscript><p class="wrap">This page needs JavaScript to show the notices.</p></noscript>
 
 <dialog id="copy" aria-labelledby="copy-h"><h2 id="copy-h">Copy this text</h2><textarea id="copy-t" readonly aria-label="Text to copy"></textarea><div class="row"><button class="btn" id="copy-no">Close</button></div></dialog>
@@ -473,7 +475,8 @@ async function load(){
  }catch{if(!loaded()){D.failed=true;paint()}}
 }
 for(const k of['follow','saved']){const v=store.get(k);if(v?.ids)D[k]=v.ids}D.seen=store.get('seen')?.at||null;
-bind();route();load();setTimeout(()=>{if(!loaded()){D.slow=true;paint()}},8000);
+bind();route();load();try{if(localStorage.getItem('enp-team'))document.querySelector('.ui').replaceChildren(el('a',{href:'team.html'},'Team area'))}catch{}
+setTimeout(()=>{if(!loaded()){D.slow=true;paint()}},8000);
 setInterval(()=>{if(!document.hidden)load()},3e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});addEventListener('online',load);
 /* another tab of this site changed what is followed or saved */
 addEventListener('storage',e=>{const k=/^enp-(follow|saved|seen)$/.exec(e.key||'')?.[1];if(!k)return;const v=store.get(k);D[k]=k==='seen'?v?.at||null:v?.ids||{};paint()});

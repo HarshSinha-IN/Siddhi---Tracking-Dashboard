@@ -10,6 +10,7 @@ This is an independent site. No exam body, board or bank runs it or is connected
 
 - `index.html` is the whole site. There is nothing to build.
 - `data.json` holds the exams, notices and checks that the site shows. Every check replaces it.
+- `team.html` is a private area for the people who run the site. Its data, `team.bin`, is encrypted, so it opens only with a private link.
 - `preview.png`, `icon.png` and `favicon.svg` are its pictures.
 
 To try it on your own computer, run `python3 -m http.server` in this folder and open http://localhost:8000.
