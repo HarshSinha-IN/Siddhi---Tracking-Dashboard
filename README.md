@@ -13,5 +13,6 @@ This is an independent site. No exam body, board or bank runs it or is connected
 - `telegram.json` holds the answer keys, notices and RTI replies that exam channels posted on Telegram, with a link to each post.
 - `team.html` is a private area for the people who run the site. Its data, `team.bin`, is encrypted, so it opens only with a private link.
 - `preview.png`, `icon.png` and `favicon.svg` are its pictures.
+- `.claude/settings.json` sets how thoroughly the automatic check works.
 
 To try it on your own computer, run `python3 -m http.server` in this folder and open http://localhost:8000.
